@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Clima</title>
+<meta name="description" content="Pronóstico del clima por hora, diario y quincenal.">
+<meta name="theme-color" content="#3b6fd1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1b33" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clima">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-group="clear" data-theme="auto">
+
+<div id="offline-banner" class="banner hidden">Sin conexión — mostrando el último dato guardado</div>
+
+<header class="app-header">
+  <button id="btn-menu" class="icon-btn" aria-label="Mis ubicaciones">☰</button>
+  <button id="btn-location-name" class="location-title">
+    <span id="loc-name">Buscando ubicación…</span>
+    <span id="loc-updated" class="loc-updated"></span>
+  </button>
+  <button id="btn-settings" class="icon-btn" aria-label="Ajustes">⚙️</button>
+</header>
+
+<nav id="loc-dots" class="loc-dots hidden"></nav>
+
+<main id="app-main">
+
+  <section id="now-card" class="now-card">
+    <div class="now-icon" id="now-icon">…</div>
+    <div class="now-temp" id="now-temp">--°</div>
+    <div class="now-label" id="now-label">Cargando…</div>
+    <div class="now-sub" id="now-sub"></div>
+    <div class="now-chips" id="now-chips"></div>
+  </section>
+
+  <div class="tabs" id="view-tabs">
+    <button class="tab active" data-view="hourly">Por hora</button>
+    <button class="tab" data-view="weekly">7 días</button>
+    <button class="tab" data-view="fortnight">15 días</button>
+  </div>
+
+  <section id="view-hourly" class="view active">
+    <div class="rain-banner hidden" id="rain-banner"></div>
+    <div class="hourly-scroll" id="hourly-scroll"></div>
+    <h3 class="section-title">Probabilidad de lluvia (24 h)</h3>
+    <div class="precip-chart" id="precip-chart"></div>
+  </section>
+
+  <section id="view-weekly" class="view">
+    <div class="day-list" id="day-list-weekly"></div>
+  </section>
+
+  <section id="view-fortnight" class="view">
+    <div class="day-list" id="day-list-fortnight"></div>
+  </section>
+
+  <section id="detail-grid" class="detail-grid"></section>
+
+  <footer class="app-footer">
+    <span id="footer-updated"></span>
+    <button id="btn-add-home" class="link-btn hidden">Instalar en pantalla de inicio</button>
+  </footer>
+
+</main>
+
+<div id="search-overlay" class="overlay hidden">
+  <div class="overlay-panel">
+    <div class="overlay-header">
+      <input id="search-input" type="text" inputmode="search" placeholder="Buscar ciudad…" autocomplete="off">
+      <button id="btn-close-search" class="icon-btn">✕</button>
+    </div>
+    <button id="btn-use-gps" class="gps-btn">📍 Usar mi ubicación actual</button>
+    <div id="search-results" class="search-results"></div>
+    <h3 class="section-title">Guardadas</h3>
+    <div id="saved-list" class="saved-list"></div>
+  </div>
+</div>
+
+<div id="settings-overlay" class="overlay hidden">
+  <div class="overlay-panel">
+    <div class="overlay-header">
+      <span class="overlay-title">Ajustes</span>
+      <button id="btn-close-settings" class="icon-btn">✕</button>
+    </div>
+
+    <div class="setting-row">
+      <span>Temperatura</span>
+      <div class="segmented" data-setting="tempUnit">
+        <button data-value="celsius" class="active">°C</button>
+        <button data-value="fahrenheit">°F</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <span>Viento</span>
+      <div class="segmented" data-setting="windUnit">
+        <button data-value="kmh" class="active">km/h</button>
+        <button data-value="ms">m/s</button>
+        <button data-value="mph">mph</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <span>Precipitación</span>
+      <div class="segmented" data-setting="precipUnit">
+        <button data-value="mm" class="active">mm</button>
+        <button data-value="inch">in</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <span>Tema</span>
+      <div class="segmented" data-setting="theme">
+        <button data-value="auto" class="active">Auto</button>
+        <button data-value="light">Claro</button>
+        <button data-value="dark">Oscuro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/weather-meta.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

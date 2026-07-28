@@ -1,0 +1,17 @@
+{
+  "name": "Clima — Pronóstico local",
+  "short_name": "Clima",
+  "description": "Pronóstico del clima por hora, semanal y quincenal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a5cb8",
+  "theme_color": "#3b6fd1",
+  "lang": "es",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
